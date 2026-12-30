@@ -1,0 +1,58 @@
+
+<div class="app-container">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>Warehouse</h2>
+      <p>Inventory Management</p>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/items" routerLinkActive="active">
+        <span>Items</span>
+      </a>
+
+      <a routerLink="/warehouses" routerLinkActive="active">
+        <span>Warehouses</span>
+      </a>
+
+      <a routerLink="/stock-receipts" routerLinkActive="active">
+        <span>Stock Receipts</span>
+      </a>
+
+      <a routerLink="/stock-issues" routerLinkActive="active">
+        <span>Stock Issues</span>
+      </a>
+
+      <a routerLink="/stock-transfers" routerLinkActive="active">
+        <span>Stock Transfers</span>
+      </a>
+
+      <a routerLink="/stock-balance" routerLinkActive="active">
+        <span>Stock Balance</span>
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h3>Warehouse Inventory System</h3>
+      <span>Inventory Management</span>
+    </header>
+
+    <section class="content-area">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>

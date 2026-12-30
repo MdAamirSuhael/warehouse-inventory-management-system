@@ -1,0 +1,206 @@
+
+<div class="items-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Items Management</h1>
+      <p>Manage and maintain your inventory items.</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddForm()">
+      + Add New Item
+    </button>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>All Inventory Items</h2>
+      <span>{{ items.length }} items registered</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item Code</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Unit</th>
+            <th>Reorder Level</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of items">
+
+            <td>{{ item.id }}</td>
+            <td>{{ item.itemCode }}</td>
+            <td>{{ item.itemName }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.unit }}</td>
+            <td>{{ item.reorderLevel }}</td>
+
+            <td>
+              <span
+                [class.active-status]="item.active"
+                [class.inactive-status]="!item.active">
+                {{ item.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditForm(item)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                [disabled]="isDeleting"
+                (click)="deleteItem(item.id!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="items.length === 0">
+            <td colspan="8" class="empty-message">
+              No inventory items found. Add your first item!
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+  <!-- ADD / UPDATE FORM -->
+
+  <div class="form-overlay" *ngIf="showForm">
+
+    <div class="form-card">
+
+      <h2>{{ editMode ? 'Update Item' : 'Add New Item' }}</h2>
+
+      <p>Enter the inventory item details below.</p>
+
+      <form
+        #itemForm="ngForm"
+        (ngSubmit)="saveItem()">
+
+        <div class="form-group">
+          <label>Item Code</label>
+
+          <input
+            type="text"
+            name="itemCode"
+            [(ngModel)]="newItem.itemCode"
+            required
+            maxlength="50">
+        </div>
+
+        <div class="form-group">
+          <label>Item Name</label>
+
+          <input
+            type="text"
+            name="itemName"
+            [(ngModel)]="newItem.itemName"
+            required
+            minlength="2"
+            maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+
+          <input
+            type="text"
+            name="category"
+            [(ngModel)]="newItem.category">
+        </div>
+
+        <div class="form-group">
+          <label>Unit</label>
+
+          <input
+            type="text"
+            name="unit"
+            [(ngModel)]="newItem.unit">
+        </div>
+
+        <div class="form-group">
+          <label>Reorder Level</label>
+
+          <input
+            type="number"
+            name="reorderLevel"
+            [(ngModel)]="newItem.reorderLevel"
+            required
+            min="0">
+        </div>
+
+        <div class="form-group checkbox-group">
+
+          <label>
+            <input
+              type="checkbox"
+              name="active"
+              [(ngModel)]="newItem.active">
+
+            Active Item
+          </label>
+
+        </div>
+
+        <div
+          *ngIf="saveError"
+          class="error-message">
+          {{ saveError }}
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isSaving"
+            (click)="cancelForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="itemForm.invalid || isSaving">
+
+            {{ isSaving ? 'Saving...' :
+               (editMode ? 'Update Item' : 'Save Item') }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

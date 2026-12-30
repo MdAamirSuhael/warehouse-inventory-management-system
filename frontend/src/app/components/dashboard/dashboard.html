@@ -1,0 +1,121 @@
+
+<div class="dashboard">
+
+  <div class="page-heading">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome to your Warehouse Inventory Management System.</p>
+    </div>
+  </div>
+
+  <!-- STATISTICS -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">📦</div>
+      <div>
+        <p>Total Items</p>
+        <h2>{{ totalItems }}</h2>
+        <span>Registered inventory items</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">🏭</div>
+      <div>
+        <p>Total Warehouses</p>
+        <h2>{{ totalWarehouses }}</h2>
+        <span>Registered locations</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">↓</div>
+      <div>
+        <p>Stock Receipts</p>
+        <h2>{{ totalReceipts }}</h2>
+        <span>Incoming stock records</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">↑</div>
+      <div>
+        <p>Stock Issues</p>
+        <h2>{{ totalIssues }}</h2>
+        <span>Outgoing stock records</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK ACTIONS -->
+
+  <div class="section-heading">
+    <h2>Quick Actions</h2>
+    <p>Navigate to frequently used operations.</p>
+  </div>
+
+  <div class="actions-grid">
+
+    <a routerLink="/items" class="action-card">
+      <span class="action-icon">📦</span>
+      <h3>Manage Items</h3>
+      <p>Add, update and view inventory items.</p>
+      <span class="action-link">Open Items →</span>
+    </a>
+
+    <a routerLink="/warehouses" class="action-card">
+      <span class="action-icon">🏭</span>
+      <h3>Manage Warehouses</h3>
+      <p>Manage warehouse locations.</p>
+      <span class="action-link">Open Warehouses →</span>
+    </a>
+
+    <a routerLink="/stock-receipts" class="action-card">
+      <span class="action-icon">📥</span>
+      <h3>Stock Receipt</h3>
+      <p>Record incoming inventory.</p>
+      <span class="action-link">Record Receipt →</span>
+    </a>
+
+    <a routerLink="/stock-issues" class="action-card">
+      <span class="action-icon">📤</span>
+      <h3>Stock Issue</h3>
+      <p>Record outgoing inventory.</p>
+      <span class="action-link">Record Issue →</span>
+    </a>
+
+    <a routerLink="/stock-transfers" class="action-card">
+      <span class="action-icon">🔄</span>
+      <h3>Stock Transfer</h3>
+      <p>Transfer stock between warehouses.</p>
+      <span class="action-link">Transfer Stock →</span>
+    </a>
+
+  </div>
+
+  <!-- INFORMATION -->
+
+  <div class="info-section">
+
+    <div class="info-header">
+      <h2>Inventory Management</h2>
+    </div>
+
+    <p>
+      Use the Warehouse Inventory System to manage inventory items,
+      monitor warehouse operations and track stock movements.
+    </p>
+
+    <div class="info-points">
+      <span>✓ Centralized inventory management</span>
+      <span>✓ Warehouse-level stock tracking</span>
+      <span>✓ Stock receipt and issue management</span>
+      <span>✓ Inter-warehouse stock transfers</span>
+    </div>
+
+  </div>
+
+</div>

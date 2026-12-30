@@ -1,0 +1,172 @@
+
+<div class="issues-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Stock Issues</h1>
+      <p>Manage outgoing stock from your warehouses.</p>
+    </div>
+
+    <button type="button" class="add-btn" (click)="openAddForm()">
+      + Add Stock Issue
+    </button>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>All Stock Issues</h2>
+      <span>{{ issues.length }} issues recorded</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Warehouse</th>
+            <th>Quantity</th>
+            <th>Issued To</th>
+            <th>Issue Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let issue of issues">
+            <td>{{ issue.id }}</td>
+            <td>{{ issue.item?.itemName || 'Item #' + issue.item?.id }}</td>
+            <td>{{ issue.warehouse?.warehouseName || 'Warehouse #' + issue.warehouse?.id }}</td>
+            <td>{{ issue.quantity }}</td>
+            <td>{{ issue.issuedTo }}</td>
+            <td>{{ issue.issueDate }}</td>
+
+            <td class="actions">
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditForm(issue)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                [disabled]="isDeleting"
+                (click)="deleteIssue(issue.id!)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="issues.length === 0">
+            <td colspan="7" class="empty-message">
+              No stock issues found. Add your first issue!
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="form-overlay" *ngIf="showForm">
+    <div class="form-card">
+
+      <h2>{{ editMode ? 'Update Stock Issue' : 'Add Stock Issue' }}</h2>
+      <p>Enter outgoing stock details below.</p>
+
+      <form #issueForm="ngForm" (ngSubmit)="saveIssue()">
+
+        <div class="form-group">
+          <label>Item</label>
+
+          <select name="item" [(ngModel)]="newIssue.item.id" required>
+            <option [ngValue]="0" disabled>Select Item</option>
+
+            <option *ngFor="let item of items" [ngValue]="item.id">
+              {{ item.itemCode }} - {{ item.itemName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Warehouse</label>
+
+          <select name="warehouse" [(ngModel)]="newIssue.warehouse.id" required>
+            <option [ngValue]="0" disabled>Select Warehouse</option>
+
+            <option *ngFor="let warehouse of warehouses" [ngValue]="warehouse.id">
+              {{ warehouse.warehouseName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantity</label>
+
+          <input
+            type="number"
+            name="quantity"
+            [(ngModel)]="newIssue.quantity"
+            required
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label>Issued To</label>
+
+          <input
+            type="text"
+            name="issuedTo"
+            [(ngModel)]="newIssue.issuedTo"
+            required
+            minlength="2"
+            maxlength="100"
+            placeholder="Enter recipient name">
+        </div>
+
+        <div class="form-group">
+          <label>Issue Date</label>
+
+          <input
+            type="date"
+            name="issueDate"
+            [(ngModel)]="newIssue.issueDate"
+            required>
+        </div>
+
+        <div *ngIf="saveError" class="error-message">
+          {{ saveError }}
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isSaving"
+            (click)="cancelForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="issueForm.invalid || isSaving ||
+              newIssue.item.id === 0 ||
+              newIssue.warehouse.id === 0">
+
+            {{ isSaving ? 'Saving...' :
+              (editMode ? 'Update Issue' : 'Save Issue') }}
+
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>

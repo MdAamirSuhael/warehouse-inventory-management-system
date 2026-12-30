@@ -1,0 +1,190 @@
+
+<div class="warehouses-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Warehouses Management</h1>
+      <p>Manage and maintain your warehouse locations.</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddForm()">
+      + Add New Warehouse
+    </button>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>All Warehouses</h2>
+      <span>{{ warehouses.length }} warehouses registered</span>
+    </div>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Warehouse Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let warehouse of warehouses">
+
+            <td>{{ warehouse.id }}</td>
+
+            <td>{{ warehouse.warehouseName }}</td>
+
+            <td>{{ warehouse.location }}</td>
+
+            <td>
+              <span
+                [class.active-status]="warehouse.active"
+                [class.inactive-status]="!warehouse.active">
+
+                {{ warehouse.active ? 'Active' : 'Inactive' }}
+
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditForm(warehouse)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                [disabled]="isDeleting"
+                (click)="deleteWarehouse(warehouse.id!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="warehouses.length === 0">
+            <td colspan="5" class="empty-message">
+              No warehouses found. Add your first warehouse!
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ADD / UPDATE WAREHOUSE FORM -->
+
+  <div class="form-overlay" *ngIf="showForm">
+
+    <div class="form-card">
+
+      <h2>
+        {{ editMode ? 'Update Warehouse' : 'Add New Warehouse' }}
+      </h2>
+
+      <p>Enter the warehouse details below.</p>
+
+      <form
+        #warehouseForm="ngForm"
+        (ngSubmit)="saveWarehouse()">
+
+        <div class="form-group">
+
+          <label>Warehouse Name</label>
+
+          <input
+            type="text"
+            name="warehouseName"
+            [(ngModel)]="newWarehouse.warehouseName"
+            required
+            minlength="2"
+            maxlength="100"
+            placeholder="Enter warehouse name">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Location</label>
+
+          <input
+            type="text"
+            name="location"
+            [(ngModel)]="newWarehouse.location"
+            required
+            minlength="2"
+            maxlength="255"
+            placeholder="Enter warehouse location">
+
+        </div>
+
+        <div class="form-group checkbox-group">
+
+          <label>
+            <input
+              type="checkbox"
+              name="active"
+              [(ngModel)]="newWarehouse.active">
+
+            Active Warehouse
+          </label>
+
+        </div>
+
+        <div
+          *ngIf="saveError"
+          class="error-message">
+
+          {{ saveError }}
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isSaving"
+            (click)="cancelForm()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="warehouseForm.invalid || isSaving">
+
+            {{ isSaving ? 'Saving...' :
+               (editMode ? 'Update Warehouse' : 'Save Warehouse') }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

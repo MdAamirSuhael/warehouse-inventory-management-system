@@ -1,0 +1,210 @@
+
+<div class="receipts-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Stock Receipts</h1>
+      <p>Record and manage incoming warehouse stock.</p>
+    </div>
+
+    <button type="button" class="add-btn" (click)="openAddForm()">
+      + Add Stock Receipt
+    </button>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>All Stock Receipts</h2>
+      <span>{{ receipts.length }} receipts recorded</span>
+    </div>
+
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Warehouse</th>
+            <th>Quantity</th>
+            <th>Supplier</th>
+            <th>Receipt Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let receipt of receipts">
+
+            <td>{{ receipt.id }}</td>
+            <td>{{ receipt.item?.itemName || 'Item #' + receipt.item?.id }}</td>
+            <td>{{ receipt.warehouse?.warehouseName || 'Warehouse #' + receipt.warehouse?.id }}</td>
+            <td>{{ receipt.quantity }}</td>
+            <td>{{ receipt.supplier }}</td>
+            <td>{{ receipt.receiptDate }}</td>
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditForm(receipt)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                [disabled]="isDeleting"
+                (click)="deleteReceipt(receipt.id!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="receipts.length === 0">
+            <td colspan="7" class="empty-message">
+              No stock receipts found. Add your first receipt!
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ADD / UPDATE FORM -->
+
+  <div class="form-overlay" *ngIf="showForm">
+
+    <div class="form-card">
+
+      <h2>
+        {{ editMode ? 'Update Stock Receipt' : 'Add Stock Receipt' }}
+      </h2>
+
+      <p>Enter the incoming stock details below.</p>
+
+      <form
+        #receiptForm="ngForm"
+        (ngSubmit)="saveReceipt()">
+
+        <div class="form-group">
+
+          <label>Item</label>
+
+          <select
+            name="item"
+            [(ngModel)]="newReceipt.item.id"
+            required>
+
+            <option [ngValue]="0" disabled>Select Item</option>
+
+            <option *ngFor="let item of items" [ngValue]="item.id">
+              {{ item.itemCode }} - {{ item.itemName }}
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Warehouse</label>
+
+          <select
+            name="warehouse"
+            [(ngModel)]="newReceipt.warehouse.id"
+            required>
+
+            <option [ngValue]="0" disabled>Select Warehouse</option>
+
+            <option *ngFor="let warehouse of warehouses" [ngValue]="warehouse.id">
+              {{ warehouse.warehouseName }}
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Quantity</label>
+
+          <input
+            type="number"
+            name="quantity"
+            [(ngModel)]="newReceipt.quantity"
+            required
+            min="1"
+            placeholder="Enter quantity">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Supplier</label>
+
+          <input
+            type="text"
+            name="supplier"
+            [(ngModel)]="newReceipt.supplier"
+            required
+            minlength="2"
+            maxlength="100"
+            placeholder="Enter supplier name">
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Receipt Date</label>
+
+          <input
+            type="date"
+            name="receiptDate"
+            [(ngModel)]="newReceipt.receiptDate"
+            required>
+
+        </div>
+
+        <div *ngIf="saveError" class="error-message">
+          {{ saveError }}
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isSaving"
+            (click)="cancelForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="receiptForm.invalid || isSaving ||
+                        newReceipt.item.id === 0 ||
+                        newReceipt.warehouse.id === 0">
+
+            {{ isSaving ? 'Saving...' :
+               (editMode ? 'Update Receipt' : 'Save Receipt') }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

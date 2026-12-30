@@ -1,0 +1,81 @@
+
+<div class="page-heading">
+  <div>
+    <h1>Stock Balance</h1>
+    <p>View available inventory across all warehouses.</p>
+  </div>
+
+  <button type="button" (click)="loadBalances()">
+    Refresh Stock
+  </button>
+</div>
+
+<div class="table-card">
+
+  <div class="table-header">
+    <h2>Current Inventory</h2>
+    <span>Total Records: {{ balances.length }}</span>
+  </div>
+
+  <div *ngIf="isLoading" class="message">
+    Loading stock balances...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading && !errorMessage">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item ID</th>
+          <th>Item Code</th>
+          <th>Item Name</th>
+          <th>Warehouse</th>
+          <th>Available Quantity</th>
+          <th>Stock Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let balance of balances">
+
+          <td>{{ balance.item?.id }}</td>
+
+          <td>{{ balance.item?.itemCode || '-' }}</td>
+
+          <td>{{ balance.item?.itemName || 'Unknown Item' }}</td>
+
+          <td>
+            {{ balance.warehouse?.warehouseName || 'Unknown Warehouse' }}
+          </td>
+
+          <td>{{ balance.quantity }}</td>
+
+          <td>
+            <span
+              class="status"
+              [class.low-stock]="balance.quantity <= 5"
+              [class.available]="balance.quantity > 5">
+
+              {{ balance.quantity <= 5 ? 'Low Stock' : 'Available' }}
+
+            </span>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="balances.length === 0">
+          <td colspan="6" class="empty-message">
+            No active items or warehouses found.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>

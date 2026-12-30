@@ -1,0 +1,175 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f6fa;
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  flex: 0 0 250px;
+  width: 250px;
+  min-height: 100vh;
+  background: #172337;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* SIDEBAR BRAND */
+
+.logo,
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 5px 10px 35px;
+}
+
+.logo h2,
+.brand h2 {
+  font-size: 22px;
+  margin: 0;
+  color: white;
+}
+
+.logo p,
+.brand span {
+  font-size: 14px;
+  color: #c2cada;
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav,
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0;
+}
+
+.sidebar-nav a,
+.navigation a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 13px 12px;
+  margin: 0;
+  color: #c2cada;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.navigation a:hover {
+  background: #263850;
+  color: white;
+}
+
+.sidebar-nav a.active,
+.navigation a.active {
+  background: #3478f6;
+  color: white;
+  font-weight: 600;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: #f4f6fa;
+}
+
+.topbar {
+  min-height: 85px;
+  background: white;
+  padding: 15px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+.topbar h2,
+.topbar h3 {
+  font-size: 19px;
+  color: #172337;
+  margin: 0;
+}
+
+.topbar p {
+  font-size: 12px;
+  color: #8792a4;
+  margin: 0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #344156;
+}
+
+.avatar {
+  background: #e4edff;
+  color: #3478f6;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* PAGE CONTENT */
+
+.page-content,
+.content-area {
+  padding: 30px 35px;
+  min-width: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .sidebar {
+    flex-basis: 190px;
+    width: 190px;
+    padding: 20px 10px;
+  }
+
+  .topbar {
+    padding: 15px;
+  }
+
+  .page-content,
+  .content-area {
+    padding: 20px 15px;
+  }
+
+  .user-profile span {
+    display: none;
+  }
+}

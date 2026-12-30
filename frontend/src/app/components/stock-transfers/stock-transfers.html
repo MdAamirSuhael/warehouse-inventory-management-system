@@ -1,0 +1,198 @@
+
+<div class="transfers-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Stock Transfers</h1>
+      <p>Move inventory between warehouse locations.</p>
+    </div>
+
+    <button type="button" class="add-btn" (click)="openAddForm()">
+      + Add Stock Transfer
+    </button>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>All Stock Transfers</h2>
+      <span>{{ transfers.length }} transfers recorded</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Source Warehouse</th>
+            <th>Destination Warehouse</th>
+            <th>Quantity</th>
+            <th>Transfer Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let transfer of transfers">
+            <td>{{ transfer.id }}</td>
+
+            <td>
+              {{ transfer.item?.itemName || 'Item #' + transfer.item?.id }}
+            </td>
+
+            <td>
+              {{ transfer.sourceWarehouse?.warehouseName ||
+                 'Warehouse #' + transfer.sourceWarehouse?.id }}
+            </td>
+
+            <td>
+              {{ transfer.destinationWarehouse?.warehouseName ||
+                 'Warehouse #' + transfer.destinationWarehouse?.id }}
+            </td>
+
+            <td>{{ transfer.quantity }}</td>
+            <td>{{ transfer.transferDate }}</td>
+
+            <td class="actions">
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="openEditForm(transfer)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                [disabled]="isDeleting"
+                (click)="deleteTransfer(transfer.id!)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="transfers.length === 0">
+            <td colspan="7" class="empty-message">
+              No stock transfers found. Add your first transfer!
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="form-overlay" *ngIf="showForm">
+    <div class="form-card">
+
+      <h2>
+        {{ editMode ? 'Update Stock Transfer' : 'Add Stock Transfer' }}
+      </h2>
+
+      <p>Enter the warehouse transfer details below.</p>
+
+      <form #transferForm="ngForm" (ngSubmit)="saveTransfer()">
+
+        <div class="form-group">
+          <label>Item</label>
+
+          <select name="item" [(ngModel)]="newTransfer.item.id" required>
+            <option [ngValue]="0" disabled>Select Item</option>
+
+            <option *ngFor="let item of items" [ngValue]="item.id">
+              {{ item.itemCode }} - {{ item.itemName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Source Warehouse</label>
+
+          <select
+            name="sourceWarehouse"
+            [(ngModel)]="newTransfer.sourceWarehouse.id"
+            required>
+
+            <option [ngValue]="0" disabled>Select Source Warehouse</option>
+
+            <option *ngFor="let warehouse of warehouses" [ngValue]="warehouse.id">
+              {{ warehouse.warehouseName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Destination Warehouse</label>
+
+          <select
+            name="destinationWarehouse"
+            [(ngModel)]="newTransfer.destinationWarehouse.id"
+            required>
+
+            <option [ngValue]="0" disabled>Select Destination Warehouse</option>
+
+            <option *ngFor="let warehouse of warehouses" [ngValue]="warehouse.id">
+              {{ warehouse.warehouseName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantity</label>
+
+          <input
+            type="number"
+            name="quantity"
+            [(ngModel)]="newTransfer.quantity"
+            required
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label>Transfer Date</label>
+
+          <input
+            type="date"
+            name="transferDate"
+            [(ngModel)]="newTransfer.transferDate"
+            required>
+        </div>
+
+        <div *ngIf="saveError" class="error-message">
+          {{ saveError }}
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isSaving"
+            (click)="cancelForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="transferForm.invalid || isSaving ||
+              newTransfer.item.id === 0 ||
+              newTransfer.sourceWarehouse.id === 0 ||
+              newTransfer.destinationWarehouse.id === 0 ||
+              newTransfer.sourceWarehouse.id === newTransfer.destinationWarehouse.id">
+
+            {{ isSaving ? 'Saving...' :
+              (editMode ? 'Update Transfer' : 'Save Transfer') }}
+
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
